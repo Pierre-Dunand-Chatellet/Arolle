@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La gamme | Arolle</title>
+<meta name="description" content="Les sept pièces d'Arolle, marque fictive d'équipement de montagne, rangées dans l'ordre de la montée : de la forêt à 1 300 m jusqu'au sommet à 3 100 m.">
+<meta name="author" content="Pierre Dunand-Chatellet">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://dunandchatellet.fr/arolle/gamme.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La gamme | Arolle">
+<meta property="og:description" content="Les sept pièces d&#x27;Arolle, marque fictive d&#x27;équipement de montagne, rangées dans l&#x27;ordre de la montée : de la forêt à 1 300 m jusqu&#x27;au sommet à 3 100 m.">
+<meta property="og:url" content="https://dunandchatellet.fr/arolle/gamme.html">
+<meta property="og:image" content="https://dunandchatellet.fr/arolle/assets/apercu.jpg?v=20261119-1">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arolle, marque fictive d&#x27;équipement de montagne : un sommet enneigé dans une trouée de nuages, sous le titre « Plus haut que les arbres ».">
+<meta property="og:site_name" content="Arolle, projet de Pierre Dunand-Chatellet">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1015">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 26'%3E%3Cpath fill='%23F2C46D' d='M11 0l4 6h-2l4.6 6.4h-2.3L20 19h-7.6v7H9.6v-7H2l4.7-6.6H4.4L9 6H7z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/arolle.css?v=20261119-1">
+<style>
+.tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s4);padding:var(--s5) 0;border-bottom:1px solid var(--line);position:sticky;top:var(--bar-h);z-index:10;background:var(--night)}
+.chips{display:flex;gap:var(--s2);min-width:0}
+.chips button{flex:none;font-size:14px;font-weight:500;background:transparent;border:1px solid var(--line-2);color:var(--ink-2);border-radius:999px;padding:7px 15px;cursor:pointer;transition:background-color .25s,color .25s,border-color .25s}
+.chips button:hover{border-color:var(--ink);color:var(--ink)}
+.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--night)}
+.chips button .c{color:inherit;opacity:.65;margin-left:4px}
+.sort{display:flex;align-items:center;gap:var(--s3);font-size:14px;color:var(--ink-3)}
+.sort select{font:inherit;font-size:14px;color:var(--ink);background:var(--night-2);border:1px solid var(--line-2);border-radius:999px;padding:7px 34px 7px 14px;appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23C9D2D7' stroke-width='2' stroke-linecap='round' d='M7 10l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:16px}
+
+/* ---------- la montée : un rail d'altitude, une pièce par palier ---------- */
+.climb{position:relative;list-style:none;margin:0;padding:var(--s8) 0 var(--s9)}
+.climb::before,.climb::after{content:"";position:absolute;left:96px;top:var(--s8);bottom:var(--s9);width:1px;background:var(--line-2)}
+.climb::after{background:var(--gold);transform-origin:top;transform:scaleY(var(--p,0))}
+.pal{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:var(--s7);padding:var(--s7) 0}
+.mark{position:relative;padding-top:6px;text-align:right;padding-right:var(--s5)}
+.mark::after{content:"";position:absolute;right:-6px;top:12px;width:11px;height:11px;border-radius:50%;background:var(--night);border:2px solid var(--gold)}
+.mark b{display:block;color:var(--gold);font-weight:700;font-size:15px;white-space:nowrap}
+.mark span{display:block;color:var(--ink-3);font-size:13px;margin-top:2px}
+.body{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s7);align-items:center}
+.pal.small .body{grid-template-columns:minmax(0,6fr) minmax(0,4fr)}
+.pal.small .pic{order:2}
+.pic{position:relative;border-radius:8px;overflow:hidden;background:var(--night-2);aspect-ratio:16/11}
+.pal.small .pic{aspect-ratio:4/5}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.92);transition:transform 1.1s var(--out),filter .6s var(--out)}
+.pal:hover .pic img{transform:scale(1.04);filter:brightness(1)}
+.txt .meta{display:flex;gap:var(--s4);color:var(--ink-3);font-size:14px;margin:0 0 var(--s4)}
+.txt h2{font-size:clamp(32px,3.4vw,50px);line-height:1;margin-bottom:var(--s4)}
+.txt h2 a{text-decoration:none}
+.txt h2 a::after{content:"";position:absolute;inset:0;z-index:1}
+.txt .acc{color:var(--ink-2);font-size:18px;margin-bottom:var(--s5);max-width:36ch}
+.txt .specs{margin-bottom:var(--s6)}
+.txt .buy{justify-content:flex-start;gap:var(--s5)}
+.txt .add{position:relative;z-index:2}
+.alt-inline{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vide{padding:var(--s8) 0;color:var(--ink-2)}
+
+@media (max-width:900px){
+  .climb::before,.climb::after{left:7px}
+  .pal{grid-template-columns:1fr;padding:var(--s6) 0 var(--s6) 32px}
+  .mark{position:absolute;left:0;top:calc(var(--s6) + 4px);padding:0;width:15px;height:15px}
+  .mark::after{right:auto;left:0;top:0}
+  .mark b,.mark span{display:none}
+  .body,.pal.small .body{grid-template-columns:1fr;gap:var(--s5)}
+  .pal.small .pic{order:0;aspect-ratio:4/3}
+  .pic{aspect-ratio:4/3}
+  .alt-inline{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;display:block;color:var(--ink-2);font-size:15px;margin:calc(-1 * var(--s2)) 0 var(--s3)}
+  .alt-inline b{color:var(--gold);font-weight:700}
+}
+@media (max-width:700px){
+  .tools{position:static;flex-wrap:nowrap;flex-direction:column;align-items:stretch;gap:var(--s3)}
+  .chips{overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--gut));padding:0 var(--gut)}
+  .chips::-webkit-scrollbar{display:none}
+  .sort select{flex:1}
+  /* téléphone : bandeau plus court pour que la première pièce apparaisse dès l'ouverture */
+  .band{height:360px}
+  .band p{font-size:16px}
+  .climb{padding-top:var(--s5)}
+}
+@media (prefers-reduced-motion:reduce){.pal:hover .pic img{transform:none}}
+</style>
+</head>
+<body data-page="gamme">
+<header class="bar" id="bar"></header>
+
+<main id="contenu">
+<section class="band" aria-labelledby="h1">
+  <div class="ph enter-photo">
+    <picture>
+      <source media="(max-width:700px)" srcset="https://images.unsplash.com/photo-1516914589923-f105f1535f88?w=828&h=1100&q=80&auto=format&fit=crop 828w, https://images.unsplash.com/photo-1516914589923-f105f1535f88?w=1170&h=1560&q=80&auto=format&fit=crop 1170w" sizes="100vw">
+      <img src="https://images.unsplash.com/photo-1516914589923-f105f1535f88?w=1920&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1516914589923-f105f1535f88?w=1920&q=80&auto=format&fit=crop 1920w, https://images.unsplash.com/photo-1516914589923-f105f1535f88?w=2560&q=80&auto=format&fit=crop 2560w, https://images.unsplash.com/photo-1516914589923-f105f1535f88?w=3840&q=80&auto=format&fit=crop 3840w" sizes="100vw" alt="Une crête enneigée balayée par le vent, nuages arrachés aux sommets" fetchpriority="high">
+    </picture>
+  </div>
+  <div class="band-in">
+    <h1 id="h1"><span class="line"><span>La gamme</span></span></h1>
+    <p class="fade-up">Sept pièces rangées dans l'ordre de la montée, de la forêt à 1 300 m jusqu'au sommet. Sur chaque fiche : le poids pesé et les températures où la pièce fait son travail.</p>
+  </div>
+</section>
+
+<section class="wrap" aria-label="Produits">
+  <div class="tools">
+    <div class="chips" role="group" aria-label="Filtrer par famille" id="chips"></div>
+    <label class="sort">Trier
+      <select id="sort">
+        <option value="montee">Par altitude</option>
+        <option value="prix">Prix croissant</option>
+        <option value="poids">Du plus léger au plus lourd</option>
+      </select>
+    </label>
+  </div>
+  <p class="sr" id="count" aria-live="polite"></p>
+  <ol class="climb" id="climb"></ol>
+</section>
+</main>
+
+<footer class="foot" id="pied"></footer>
+
+<script src="assets/js/arolle.js?v=20261119-1"></script>
+<script>
+(function () {
+  const A = window.Arolle;
+  // altitude de chaque pièce, lue dans son étape (« La brume, 1 750 m »)
+  const altDe = p => +(p.etape.split(", ")[1] || "0").replace(/\D/g, "");
+  const nomDe = p => p.etape.split(", ")[0];
+  const params = new URLSearchParams(location.search);
+  let fam = A.FAMILLES.includes(params.get("f")) ? params.get("f") : "Tout";
+  let tri = "montee";
+
+  const chips = document.getElementById("chips");
+  ["Tout", ...A.FAMILLES].forEach(f => {
+    const n = f === "Tout" ? A.PRODUITS.length : A.PRODUITS.filter(p => p.fam === f).length;
+    const b = document.createElement("button");
+    b.type = "button"; b.dataset.f = f;
+    b.innerHTML = `${f}<span class="c num">${n}</span>`;
+    b.addEventListener("click", () => { fam = f; maj(true); });
+    chips.appendChild(b);
+  });
+  document.getElementById("sort").addEventListener("change", e => { tri = e.target.value; maj(false); });
+
+  function maj(url) {
+    chips.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === fam));
+    if (url) history.replaceState(null, "", fam === "Tout" ? "gamme.html" : "gamme.html?f=" + encodeURIComponent(fam));
+    const liste = A.PRODUITS.filter(p => fam === "Tout" || p.fam === fam);
+    if (tri === "prix") liste.sort((a, b) => a.prix - b.prix);
+    else if (tri === "poids") liste.sort((a, b) => a.g - b.g);
+    else liste.sort((a, b) => altDe(a) - altDe(b));
+    document.getElementById("count").textContent = `${liste.length} pièce${liste.length > 1 ? "s" : ""}${fam === "Tout" ? "" : ", " + fam}`;
+    const climb = document.getElementById("climb");
+    climb.innerHTML = liste.map((p, i) => {
+      const petit = i % 2 === 1;
+      const img = petit
+        ? `src="${A.U(p.photo, 800, 1000)}" srcset="${A.U(p.photo, 600, 750)} 600w, ${A.U(p.photo, 800, 1000)} 800w, ${A.U(p.photo, 1200, 1500)} 1200w" sizes="(max-width:900px) 100vw, 400px"`
+        : `src="${A.U(p.photo, 1400, 963)}" srcset="${A.U(p.photo, 900, 619)} 900w, ${A.U(p.photo, 1400, 963)} 1400w, ${A.U(p.photo, 2000, 1375)} 2000w" sizes="(max-width:900px) 100vw, 640px"`;
+      return `<li class="pal rv${petit ? " small" : ""}">
+        <div class="mark" aria-hidden="true"><b class="num">${A.fmt(altDe(p))} m</b><span>${nomDe(p)}</span></div>
+        <article class="body">
+          <div class="pic"><img ${img} alt="${p.alt}" loading="${i < 2 ? "eager" : "lazy"}" style="view-transition-name:photo-${p.slug}"></div>
+          <div class="txt">
+            <h2><a href="${A.lienProduit(p)}">${p.nom}</a></h2>
+            <p class="alt-inline">À <b class="num">${A.fmt(altDe(p))} m</b>, ${nomDe(p).charAt(0).toLowerCase() + nomDe(p).slice(1)}</p>
+            <p class="meta"><span>${p.fam}</span><span class="num">${p.poids}</span></p>
+            <p class="acc">${p.accroche}</p>
+            <dl class="specs">${p.specs.slice(0, 2).map(([k, v]) => `<dt>${k}</dt><dd class="num">${v}</dd>`).join("")}</dl>
+            <div class="buy"><span class="price num">${p.prix} €</span><button class="add" type="button" data-add="${p.slug}" aria-label="Ajouter ${p.nom} au panier"><svg aria-hidden="true"><use href="#i-plus"/></svg><span>Ajouter</span></button></div>
+          </div>
+        </article>
+      </li>`;
+    }).join("");
+    A.apparitions(climb);
+    rail();
+  }
+
+  // le rail se remplit d'or à mesure qu'on descend dans la liste
+  function rail() {
+    const c = document.getElementById("climb");
+    const r = c.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight * .6 - r.top) / r.height));
+    c.style.setProperty("--p", p.toFixed(3));
+  }
+  addEventListener("scroll", rail, {passive: true});
+  addEventListener("resize", rail);
+  maj(false);
+})();
+</script>
+</body>
+</html>

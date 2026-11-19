@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panier | Arolle</title>
+<meta name="description" content="Le panier d'Arolle, marque fictive : aucun paiement n'est possible.">
+<meta name="robots" content="noindex">
+<meta name="author" content="Pierre Dunand-Chatellet">
+<link rel="canonical" href="https://dunandchatellet.fr/arolle/panier.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Panier | Arolle">
+<meta property="og:description" content="Le panier d&#x27;Arolle, marque fictive : aucun paiement n&#x27;est possible.">
+<meta property="og:url" content="https://dunandchatellet.fr/arolle/panier.html">
+<meta property="og:image" content="https://dunandchatellet.fr/arolle/assets/apercu.jpg?v=20261119-1">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arolle, marque fictive d&#x27;équipement de montagne : un sommet enneigé dans une trouée de nuages, sous le titre « Plus haut que les arbres ».">
+<meta property="og:site_name" content="Arolle, projet de Pierre Dunand-Chatellet">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1015">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 26'%3E%3Cpath fill='%23F2C46D' d='M11 0l4 6h-2l4.6 6.4h-2.3L20 19h-7.6v7H9.6v-7H2l4.7-6.6H4.4L9 6H7z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/arolle.css?v=20261119-1">
+<style>
+.band{height:clamp(300px,42vh,440px)}
+.cart-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:var(--s8);align-items:start;padding:var(--s8) 0 var(--s9)}
+.lines{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ln{display:grid;grid-template-columns:96px minmax(0,1fr) auto auto auto;gap:var(--s5);align-items:center;padding:var(--s5) 0;border-bottom:1px solid var(--line);transition:opacity .35s var(--out),transform .35s var(--out)}
+.ln.out{opacity:0;transform:translateX(-12px)}
+.ln .im{width:96px;height:120px;border-radius:6px;overflow:hidden;background:var(--night-2)}
+.ln .im img{width:100%;height:100%;object-fit:cover}
+.ln b{display:block;font-weight:650;font-size:18px}
+.ln b a{text-decoration:none}
+.ln b a:hover{text-decoration:underline}
+.ln .sub{font-size:14px;color:var(--ink-3)}
+.ln .lt{font-family:var(--serif);font-size:24px;min-width:90px;text-align:right}
+.rm{width:38px;height:38px;display:grid;place-items:center;background:transparent;border:1px solid transparent;border-radius:999px;color:var(--ink-3);cursor:pointer;transition:color .2s,border-color .2s}
+.rm:hover{color:var(--ink);border-color:var(--line-2)}
+.rm svg{width:18px;height:18px}
+.step{display:inline-flex;align-items:center;border:1px solid var(--line-2);border-radius:999px}
+.step button{width:36px;height:36px;display:grid;place-items:center;background:transparent;border:0;color:var(--ink);cursor:pointer;border-radius:999px;transition:background-color .2s}
+.step button:hover:not(:disabled){background:rgba(243,245,246,.08)}
+.step button:disabled{opacity:.4;cursor:not-allowed}
+.step svg{width:15px;height:15px}
+.step output{min-width:2ch;text-align:center;font-weight:700}
+.sum{position:sticky;top:calc(var(--bar-h) + var(--s5));background:var(--night-2);border:1px solid var(--line);border-radius:10px;padding:var(--s6)}
+.sum h2{font-size:30px;margin-bottom:var(--s5)}
+.sum dl{display:grid;grid-template-columns:1fr auto;gap:var(--s3) 0;align-items:baseline;margin:0 0 var(--s5);font-size:16px}
+.sum dd{padding-left:var(--s4)}
+.sum dt{color:var(--ink-3)}
+.sum dd{margin:0;text-align:right}
+.sum .tot{border-top:1px solid var(--line);padding-top:var(--s4);margin-top:var(--s2);font-weight:700;color:var(--ink);align-self:stretch;display:flex;align-items:flex-end}
+.sum dd.tot{justify-content:flex-end}
+.sum .tot.v{font-family:var(--serif);font-size:30px;font-weight:400}
+.sum .off{width:100%;justify-content:center;opacity:.55;cursor:not-allowed}
+.sum p{font-size:14px;color:var(--ink-3);margin-top:var(--s3)}
+.sum .clear{margin-top:var(--s4);background:none;border:0;color:var(--ink-2);font-size:14px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:0}
+.empty{padding:var(--s9) 0;text-align:left;max-width:640px}
+.empty h2{font-size:clamp(40px,5vw,72px);line-height:1;margin-bottom:var(--s4)}
+.empty p{color:var(--ink-2);margin-bottom:var(--s6)}
+@media (max-width:900px){
+  .cart-grid{grid-template-columns:1fr;gap:var(--s7);padding-top:var(--s6)}
+  .sum{position:static}
+  .ln{grid-template-columns:72px minmax(0,1fr) auto;gap:var(--s2) var(--s4)}
+  .ln .im{width:72px;height:90px;grid-row:1/3}
+  .ln .step{grid-column:2;grid-row:2;justify-self:start}
+  .ln .lt{grid-column:3;grid-row:1;min-width:0;font-size:22px}
+  .ln .rm{grid-column:3;grid-row:2;justify-self:end}
+}
+@media (prefers-reduced-motion:reduce){.ln.out{transform:none}}
+</style>
+</head>
+<body data-page="panier">
+<header class="bar" id="bar"></header>
+
+<main id="contenu">
+<section class="band" aria-labelledby="h1">
+  <div class="ph enter-photo">
+    <picture>
+      <source media="(max-width:700px)" srcset="https://images.unsplash.com/photo-1794374732150-f813b96e6205?w=828&h=900&q=80&auto=format&fit=crop 828w, https://images.unsplash.com/photo-1794374732150-f813b96e6205?w=1170&h=1270&q=80&auto=format&fit=crop 1170w" sizes="100vw">
+      <img src="https://images.unsplash.com/photo-1794374732150-f813b96e6205?w=1920&h=900&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1794374732150-f813b96e6205?w=1920&h=900&q=80&auto=format&fit=crop 1920w, https://images.unsplash.com/photo-1794374732150-f813b96e6205?w=2560&h=1200&q=80&auto=format&fit=crop 2560w, https://images.unsplash.com/photo-1794374732150-f813b96e6205?w=3840&h=1800&q=80&auto=format&fit=crop 3840w" sizes="100vw" alt="Un refuge en bois au bord d'un petit lac de montagne, sous les nuages" fetchpriority="high">
+    </picture>
+  </div>
+  <div class="band-in">
+    <h1 id="h1"><span class="line"><span>Le sac</span></span></h1>
+    <p class="fade-up" id="h1sub"></p>
+  </div>
+</section>
+<div class="wrap" id="zone"></div>
+</main>
+
+<footer class="foot" id="pied"></footer>
+
+<script src="assets/js/arolle.js?v=20261119-1"></script>
+<script>
+(function () {
+  const A = window.Arolle, P = A.panier;
+  const zone = document.getElementById("zone");
+  const kg = g => g >= 1000 ? (g / 1000).toLocaleString("fr-FR", {maximumFractionDigits: 2}) + " kg" : g + " g";
+
+  function rendre() {
+    const lignes = P.lignes();
+    const n = P.nombre();
+    document.getElementById("h1sub").textContent = n ? `${n} article${n > 1 ? "s" : ""} prêt${n > 1 ? "s" : ""} pour la montée.` : "";
+    if (!lignes.length) {
+      zone.innerHTML = `<section class="empty"><h2>Le sac est vide.</h2>
+        <p>Commence par la montée : chaque étape montre la pièce qui sert à cette altitude.</p>
+        <a class="add big" href="gamme.html"><span>Voir la gamme</span></a></section>`;
+      return;
+    }
+    const g = lignes.reduce((s, l) => s + l.q * l.p.g, 0);
+    zone.innerHTML = `<div class="cart-grid">
+      <ul class="lines" aria-label="Articles du panier">${lignes.map(({p, q}) => `<li class="ln" data-s="${p.slug}">
+        <div class="im"><img src="${A.U(p.vue, 200, 250)}" srcset="${A.U(p.vue, 200, 250)} 1x, ${A.U(p.vue, 400, 500)} 2x" alt="" loading="lazy"></div>
+        <div><b><a href="${A.lienProduit(p)}">${p.nom}</a></b><span class="sub num">${p.prix} €, ${p.poids}</span></div>
+        <div class="step" role="group" aria-label="Quantité de ${p.nom}">
+          <button type="button" data-d="-1" aria-label="Retirer un" ${q <= 1 ? "disabled" : ""}><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
+          <output class="num">${q}</output>
+          <button type="button" data-d="1" aria-label="Ajouter un" ${q >= 9 ? "disabled" : ""}><svg aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+        <span class="lt num">${A.fmt(q * p.prix)} €</span>
+        <button class="rm" type="button" data-rm aria-label="Retirer ${p.nom} du panier"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+      </li>`).join("")}</ul>
+      <aside class="sum" aria-labelledby="sum-h">
+        <h2 id="sum-h">Récapitulatif</h2>
+        <dl>
+          <dt>Articles</dt><dd class="num">${n}</dd>
+          <dt>Sur le dos</dt><dd class="num">${kg(g)}</dd>
+          <dt>Livraison</dt><dd>Aucune, marque fictive</dd>
+          <dt class="tot">Total</dt><dd class="tot v num">${A.fmt(P.total())} €</dd>
+        </dl>
+        <button class="add big off" type="button" disabled aria-describedby="why">Commander</button>
+        <p id="why">Arolle est une marque inventée pour un portfolio : aucune commande ni paiement n'est possible. Le panier reste dans ce navigateur.</p>
+        <button class="clear" type="button" data-clear>Vider le sac</button>
+      </aside></div>`;
+  }
+
+  zone.addEventListener("click", e => {
+    const li = e.target.closest(".ln");
+    const d = e.target.closest("[data-d]");
+    if (d && li) { const l = P.lignes().find(x => x.p.slug === li.dataset.s); P.regler(li.dataset.s, l.q + +d.dataset.d); rendre(); focusSur(li.dataset.s, d.dataset.d === "1" ? 2 : 0); return; }
+    if (e.target.closest("[data-rm]") && li) {
+      const nom = A.parSlug(li.dataset.s).nom;
+      li.classList.add("out");
+      setTimeout(() => { P.regler(li.dataset.s, 0); rendre(); A.dire(`${nom} retiré du panier`); const f = document.querySelector(".ln .rm, .empty a"); if (f) f.focus(); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 320);
+      return;
+    }
+    if (e.target.closest("[data-clear]")) { P.vider(); rendre(); A.dire("Le sac est vide"); }
+  });
+  function focusSur(slug, i) { const b = document.querySelectorAll(`.ln[data-s="${slug}"] .step button`)[i ? 1 : 0]; if (b && !b.disabled) b.focus(); }
+  document.addEventListener("panier", () => A.majBarre(false));
+  rendre();
+})();
+</script>
+</body>
+</html>

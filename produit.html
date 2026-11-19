@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche produit | Arolle</title>
+<meta name="description" content="Fiche produit Arolle, marque fictive d'équipement de montagne : poids, caractéristiques et domaine d'usage.">
+<meta name="author" content="Pierre Dunand-Chatellet">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://dunandchatellet.fr/arolle/produit.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fiche produit | Arolle">
+<meta property="og:description" content="Fiche produit Arolle, marque fictive d&#x27;équipement de montagne : poids, caractéristiques et domaine d&#x27;usage.">
+<meta property="og:url" content="https://dunandchatellet.fr/arolle/produit.html">
+<meta property="og:image" content="https://dunandchatellet.fr/arolle/assets/apercu.jpg?v=20261119-1">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arolle, marque fictive d&#x27;équipement de montagne : un sommet enneigé dans une trouée de nuages, sous le titre « Plus haut que les arbres ».">
+<meta property="og:site_name" content="Arolle, projet de Pierre Dunand-Chatellet">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1015">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 26'%3E%3Cpath fill='%23F2C46D' d='M11 0l4 6h-2l4.6 6.4h-2.3L20 19h-7.6v7H9.6v-7H2l4.7-6.6H4.4L9 6H7z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/arolle.css?v=20261119-1">
+<style>
+.pband{position:relative;height:min(84vh,860px);min-height:520px;overflow:hidden;display:flex;align-items:flex-end}
+.pband::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,16,21,.5) 0%,rgba(11,16,21,0) 28%,rgba(11,16,21,.2) 50%,rgba(11,16,21,.92) 100%),linear-gradient(90deg,rgba(11,16,21,.6) 0%,rgba(11,16,21,0) 60%);pointer-events:none}
+.pband-in{position:relative;z-index:2;width:100%;max-width:calc(var(--max) + 2 * var(--gut));margin:0 auto;padding:0 var(--gut) var(--s7);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s7);align-items:end}
+.pband h1{font-size:clamp(46px,6.6vw,100px);line-height:.94;max-width:13ch}
+.pband .acc{margin-top:var(--s4);font-size:19px;color:var(--ink-2);max-width:40ch}
+.buybox{width:340px;background:rgba(11,16,21,.78);border:1px solid var(--line);border-radius:10px;padding:var(--s5)}
+.buybox .top{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);margin-bottom:var(--s4)}
+.buybox .top span{color:var(--ink-3);font-size:14px}
+.buybox .top .price{font-size:36px;color:var(--ink)}
+.qty{display:flex;align-items:center;gap:var(--s3);margin-bottom:var(--s4)}
+.qty > span{font-size:14px;color:var(--ink-3);margin-right:auto}
+.step{display:inline-flex;align-items:center;border:1px solid var(--line-2);border-radius:999px}
+.step button{width:38px;height:38px;display:grid;place-items:center;background:transparent;border:0;color:var(--ink);cursor:pointer;border-radius:999px;transition:background-color .2s}
+.step button:hover:not(:disabled){background:rgba(243,245,246,.08)}
+.step button:disabled{color:var(--ink-3);cursor:not-allowed;opacity:.5}
+.step svg{width:16px;height:16px}
+.step output{min-width:2ch;text-align:center;font-weight:700}
+.buybox .add{width:100%}
+.buybox small{display:block;margin-top:var(--s3);font-size:13px;color:var(--ink-3)}
+.buybox small a{color:var(--ink-2)}
+
+.detail{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s8);padding:var(--s9) 0 var(--s8)}
+.detail .body{font-family:var(--serif);font-size:clamp(24px,2.3vw,32px);line-height:1.3;max-width:30ch;text-wrap:pretty}
+.sheet h2{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--ink-3);letter-spacing:0;margin-bottom:var(--s3)}
+table.tech{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:var(--s7)}
+.tech th,.tech td{text-align:left;padding:12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tech th{color:var(--ink-3);font-weight:500;width:42%;padding-right:var(--s4)}
+.where-used{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3);font-size:15px;color:var(--ink-2);margin-top:var(--s6)}
+@media (max-width:560px){.where-used .ghost{margin-left:0!important;width:100%;justify-content:center}}
+.where-used b{color:var(--gold);font-weight:700}
+
+.gal{display:grid;grid-template-columns:3fr 2fr;grid-auto-rows:clamp(320px,36vw,560px);gap:var(--s5);padding-bottom:var(--s9)}
+.gal figure{margin:0;position:relative;border-radius:8px;overflow:hidden;background:var(--night-2)}
+.gal img{width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1.1));transition:transform 1.4s var(--out)}
+.gal figure.in img{--z:1}
+
+.side h2{font-size:clamp(34px,4vw,56px);line-height:1;margin-bottom:var(--s7)}
+.nf{min-height:70vh;display:grid;place-items:center;text-align:center;padding:calc(var(--bar-h) + var(--s8)) var(--gut)}
+.nf h1{font-size:clamp(40px,6vw,80px);margin-bottom:var(--s4)}
+.nf p{color:var(--ink-2);margin-bottom:var(--s6)}
+
+@media (max-width:900px){
+  .pband{height:auto;min-height:100svh}
+  .pband-in{grid-template-columns:1fr;gap:var(--s5);padding-top:calc(var(--bar-h) + 30vh)}
+  .buybox{width:100%}
+  .pband .ph picture{top:-22%;height:122%;bottom:auto}
+  .pband::after{background:linear-gradient(180deg,rgba(11,16,21,.5) 0%,rgba(11,16,21,.05) 20%,rgba(11,16,21,.8) 45%,rgba(11,16,21,.95) 70%)}
+  .detail{grid-template-columns:1fr;gap:var(--s7);padding-top:var(--s8)}
+  .gal{grid-template-columns:1fr;grid-auto-rows:auto}
+  .gal figure{aspect-ratio:4/3}
+}
+@media (prefers-reduced-motion:reduce){.gal img{transform:none!important}}
+</style>
+</head>
+<body data-page="produit">
+<header class="bar" id="bar"></header>
+<main id="contenu"></main>
+<footer class="foot" id="pied"></footer>
+
+<script src="assets/js/arolle.js?v=20261119-1"></script>
+<script>
+(function () {
+  const A = window.Arolle;
+  const main = document.getElementById("contenu");
+  const p = A.parSlug(new URLSearchParams(location.search).get("p"));
+
+  if (!p) {
+    document.title = "Pièce introuvable | Arolle";
+    document.querySelector('meta[name="robots"]').content = "noindex";
+    main.innerHTML = `<section class="nf"><div><h1>Cette pièce n'existe pas.</h1>
+      <p>Le lien est peut-être incomplet. Toute la gamme tient sur une page.</p>
+      <a class="add big" href="gamme.html"><span>Voir la gamme</span></a></div></section>`;
+    return;
+  }
+
+  document.title = `${p.nom} | Arolle`;
+  const adr = `https://dunandchatellet.fr/arolle/produit.html?p=${encodeURIComponent(p.slug)}`;
+  document.querySelector('link[rel="canonical"]').href = adr;
+  document.querySelector('meta[property="og:url"]').content = adr;
+  document.querySelector('meta[property="og:title"]').content = document.title;
+  document.querySelector('meta[name="description"]').content = `${p.nom}, ${p.poids}, ${p.prix} € : ${p.accroche} Arolle est une marque fictive.`;
+
+  // domaine d'usage : températures de −25 à +35 °C, altitude de 0 à 4 000 m
+  const T0 = -25, T1 = 35;
+  const tA = Math.max(p.tmin, T0), tB = Math.min(p.tmax, T1);
+  const pct = (v, a, b) => ((v - a) / (b - a) * 100).toFixed(1) + "%";
+  const tLabel = p.tmin <= -40 ? "Toutes températures" : `${A.signe(p.tmin)} à ${A.signe(p.tmax)} °C`;
+  const aLabel = p.amin ? `Au-dessus de ${A.fmt(p.amin)} m` : "Toutes altitudes";
+
+  const autres = A.PRODUITS.filter(x => x.slug !== p.slug && x.fam !== p.fam).slice(0, 3);
+  const [etapeNom, etapeAlt] = p.etape.split(", ");
+
+  main.innerHTML = `
+  <section class="pband" aria-labelledby="h1">
+    <div class="ph enter-photo">${A.picture(p.photo, p.alt, {eager: true, vt: "photo-" + p.slug, fx: p.fx})}</div>
+    <div class="pband-in">
+      <div>
+        <h1 id="h1"><span class="line"><span>${p.nom}</span></span></h1>
+        <p class="acc fade-up">${p.accroche}</p>
+      </div>
+      <div class="buybox fade-up" aria-label="Acheter">
+        <div class="top"><span class="price num">${p.prix} €</span><span class="num">${p.poids}</span></div>
+        <div class="qty"><span id="qlab">Quantité</span>
+          <div class="step" role="group" aria-labelledby="qlab">
+            <button type="button" id="moins" aria-label="Retirer un"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
+            <output id="q" class="num" aria-live="polite">1</output>
+            <button type="button" id="plus" aria-label="Ajouter un"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+          </div></div>
+        <button class="add big" type="button" id="buy" data-add="${p.slug}" data-q="1"><svg aria-hidden="true"><use href="#i-plus"/></svg><span>Ajouter au panier</span></button>
+        <small>Réf. ${p.ref}, famille <a href="gamme.html?f=${encodeURIComponent(p.fam)}">${p.fam}</a>. Marque fictive, aucun paiement.</small>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="detail" aria-label="Description">
+      <div>
+        <p class="body rv">${p.texte}</p>
+        <p class="where-used rv d1"><span>Dans la montée : <b class="num">${etapeAlt}</b>, ${etapeNom.charAt(0).toLowerCase() + etapeNom.slice(1)}</span><a class="ghost" style="margin-left:auto" href="index.html#montee">Voir la montée</a></p>
+      </div>
+      <div class="sheet">
+        <h2 class="rv">Caractéristiques</h2>
+        <table class="tech rv d1"><tbody>${p.specs.map(([k, v]) => `<tr><th scope="row">${k}</th><td class="num">${v}</td></tr>`).join("")}</tbody></table>
+        <h2 class="rv">Domaine d'usage</h2>
+        <div class="dom rv d1">
+          <div class="dom-row"><span>Températures</span><div><div class="gauge" role="img" aria-label="${tLabel}"><i style="--a:${pct(tA, T0, T1)};--b:${pct(tB, T0, T1)}"></i></div>
+            <div class="gauge-l num"><span>−25 °C</span><span class="gauge-v">${tLabel}</span><span>+35 °C</span></div></div></div>
+          <div class="dom-row"><span>Altitude</span><div><div class="gauge" role="img" aria-label="${aLabel}"><i style="--a:${pct(p.amin, 0, 4000)};--b:100%"></i></div>
+            <div class="gauge-l num"><span>0 m</span><span class="gauge-v">${aLabel}</span><span>4 000 m</span></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gal" aria-label="Photos">
+      ${(p.objet ? [[p.objet, p.objetAlt], [p.galerie[0], ""]] : p.galerie.map(id => [id, ""])).map(([id, alt], i) => `<figure class="rv${i ? " d1" : ""}"><img src="${A.U(id, 1600)}" srcset="${A.srcset(id, [800, 1200, 1600, 2400])}" sizes="(max-width:900px) 100vw, ${i ? "40vw" : "60vw"}" alt="${alt}" loading="lazy"></figure>`).join("")}
+    </section>
+
+    <section class="side" aria-labelledby="side-h">
+      <h2 id="side-h" class="rv">Dans le même sac</h2>
+      <div class="tiles">${autres.map((x, i) => `<article class="tile rv${i ? " d" + i : ""}">
+        <div class="pic"><img src="${A.U(x.vue, 900, 1125)}" srcset="${A.U(x.vue, 600, 750)} 600w, ${A.U(x.vue, 900, 1125)} 900w" sizes="(max-width:560px) 100vw, (max-width:1000px) 50vw, 400px" alt="${x.vueAlt}" loading="lazy"></div>
+        <h3><a href="${A.lienProduit(x)}">${x.nom}</a></h3>
+        <div class="meta"><span>${x.fam}</span><span class="num">${x.poids}</span></div>
+        <div class="row"><span class="price num">${x.prix} €</span><button class="add" type="button" data-add="${x.slug}" aria-label="Ajouter ${x.nom} au panier"><svg aria-hidden="true"><use href="#i-plus"/></svg><span>Ajouter</span></button></div>
+      </article>`).join("")}</div>
+      <div style="height:var(--s9)"></div>
+    </section>
+  </div>`;
+
+  // quantité
+  let q = 1;
+  const out = document.getElementById("q"), buy = document.getElementById("buy");
+  const moins = document.getElementById("moins"), plus = document.getElementById("plus");
+  function setQ(v) { q = Math.max(1, Math.min(9, v)); out.textContent = q; buy.dataset.q = q; moins.disabled = q <= 1; plus.disabled = q >= 9; }
+  moins.addEventListener("click", () => setQ(q - 1));
+  plus.addEventListener("click", () => setQ(q + 1));
+  setQ(1);
+
+  // la galerie se recadre doucement à l'arrivée (classe .in posée par les apparitions)
+})();
+</script>
+</body>
+</html>
