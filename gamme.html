@@ -37,7 +37,6 @@
 .sort{display:flex;align-items:center;gap:var(--s3);font-size:14px;color:var(--ink-3)}
 .sort select{font:inherit;font-size:14px;color:var(--ink);background:var(--night-2);border:1px solid var(--line-2);border-radius:999px;padding:7px 34px 7px 14px;appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23C9D2D7' stroke-width='2' stroke-linecap='round' d='M7 10l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:16px}
 
-/* ---------- la montée : un rail d'altitude, une pièce par palier ---------- */
 .climb{position:relative;list-style:none;margin:0;padding:var(--s8) 0 var(--s9)}
 .climb::before,.climb::after{content:"";position:absolute;left:96px;top:var(--s8);bottom:var(--s9);width:1px;background:var(--line-2)}
 .climb::after{background:var(--gold);transform-origin:top;transform:scaleY(var(--p,0))}
@@ -81,7 +80,6 @@
   .chips{overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--gut));padding:0 var(--gut)}
   .chips::-webkit-scrollbar{display:none}
   .sort select{flex:1}
-  /* téléphone : bandeau plus court pour que la première pièce apparaisse dès l'ouverture */
   .band{height:360px}
   .band p{font-size:16px}
   .climb{padding-top:var(--s5)}

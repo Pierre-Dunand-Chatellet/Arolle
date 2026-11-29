@@ -1,10 +1,6 @@
-/* Arolle : données de la gamme, panier simulé, barre, pied de page, apparitions.
-   Marque fictive : produits et prix inventés, aucun paiement. */
 (function () {
   "use strict";
 
-  /* ---------- la gamme ---------- */
-  // tmin/tmax : domaine de température ; amin : altitude conseillée (m) ; photo/galerie : ids Unsplash
   const PRODUITS = [
     {slug:"legette-400", ref:"LEG-400", nom:"Lampe frontale Légette 400", court:"Légette 400", fam:"Lampes", prix:89, poids:"78 g",
      accroche:"La lumière des départs de nuit.",
@@ -57,20 +53,16 @@
      alt:"Des sommets enneigés sous un ciel étoilé"}
   ];
   const FAMILLES = ["Vêtements", "Sacs", "Lampes", "Gourdes", "Bâtons", "Bivouac"];
-  // poids en grammes pour les totaux et le tri
   const GRAMMES = {"legette-400":78, "mirantin-28":980, "roselend-075":380, "grand-mont":340, "bisanne":160, "col-du-pre":420, "pointe-de-rosuel":1100};
   PRODUITS.forEach(p => { p.g = GRAMMES[p.slug]; p.vue = p.objet || p.photo; p.vueAlt = p.objetAlt || p.alt; });
 
-  /* ---------- outils ---------- */
   const fmt = n => n.toLocaleString("fr-FR").replace(/ /g, " ");
   const signe = n => (n < 0 ? "−" + Math.abs(n) : (n > 0 ? "+" + n : "0"));
   const U = (id, w, h) => `https://images.unsplash.com/photo-${id}?w=${w}${h ? "&h=" + h : ""}&q=80&auto=format&fit=crop`;
   const srcset = (id, ws) => ws.map(w => `${U(id, w)} ${w}w`).join(", ");
-  // grande photo plein cadre : paysage sur ordinateur (jusqu'à 3840 px), portrait recadré sur téléphone
   function picture(id, alt, opts = {}) {
     const lazy = opts.eager ? 'fetchpriority="high"' : 'loading="lazy"';
     const vt = opts.vt ? ` style="view-transition-name:${opts.vt}"` : "";
-    // fx : position horizontale du sujet (0 à 1) pour le recadrage portrait du téléphone
     const fp = opts.fx ? `&crop=focalpoint&fp-x=${opts.fx}&fp-y=.5` : "";
     return `<picture>
       <source media="(max-width:700px)" srcset="${U(id, 828, 1600)}${fp} 828w, ${U(id, 1170, 2260)}${fp} 1170w" sizes="100vw">
@@ -80,7 +72,6 @@
   const parSlug = s => PRODUITS.find(p => p.slug === s);
   const lienProduit = p => `produit.html?p=${p.slug}`;
 
-  /* ---------- panier (mémorisé dans ce navigateur seulement) ---------- */
   const CLE = "arolle-panier";
   let memoire = {};
   function lire() {
@@ -89,7 +80,7 @@
   }
   function ecrire(v) {
     memoire = v;
-    try { localStorage.setItem(CLE, JSON.stringify(v)); } catch (e) { /* stockage indisponible : on garde en mémoire */ }
+    try { localStorage.setItem(CLE, JSON.stringify(v)); } catch (e) {}
     document.dispatchEvent(new CustomEvent("panier"));
   }
   const panier = {
@@ -101,7 +92,6 @@
     vider() { ecrire({}); }
   };
 
-  /* ---------- icônes ---------- */
   const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
     <symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M7 7.5C7 5.6 8.6 4 10.5 4h3C15.4 4 17 5.6 17 7.5V19a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1zM9.5 11h5v4h-5z"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
@@ -113,7 +103,6 @@
     <symbol id="i-arolle" viewBox="0 0 22 26"><path fill="currentColor" d="M11 0l4 6h-2l4.6 6.4h-2.3L20 19h-7.6v7H9.6v-7H2l4.7-6.6H4.4L9 6H7z"/></symbol>
   </defs></svg>`;
 
-  /* ---------- barre et pied ---------- */
   const page = document.body.dataset.page || "";
   function barre() {
     const n = panier.nombre(), t = panier.total();
@@ -152,7 +141,6 @@
     if (bump) { const c = document.getElementById("cart"); c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); }
   }
 
-  /* ---------- message ---------- */
   let tt;
   function dire(m) {
     const t = document.getElementById("toast");
@@ -160,7 +148,6 @@
     clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2400);
   }
 
-  /* ---------- boutons « ajouter » (data-add="slug") ---------- */
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-add]");
     if (!b) return;
@@ -181,7 +168,6 @@
   });
   document.addEventListener("panier", () => { if (page === "panier") majBarre(false); });
 
-  /* ---------- apparitions ---------- */
   function apparitions(root = document) {
     const els = root.querySelectorAll(".rv:not(.in)");
     if (!("IntersectionObserver" in window)) { els.forEach(r => r.classList.add("in")); return; }
@@ -189,7 +175,6 @@
     els.forEach(r => io.observe(r));
   }
 
-  /* ---------- barre opaque après le haut de page ---------- */
   function barreOpaque() {
     const bar = document.getElementById("bar"); if (!bar) return;
     const seuil = () => (document.querySelector(".hero, .band") ? Math.min(innerHeight * .45, 320) : 10);
@@ -197,7 +182,6 @@
     addEventListener("scroll", f, {passive: true}); f();
   }
 
-  /* ---------- départ : on attend la première photo (1,2 s au plus) ---------- */
   function depart() {
     const img = document.querySelector(".enter-photo img");
     let fait = false;

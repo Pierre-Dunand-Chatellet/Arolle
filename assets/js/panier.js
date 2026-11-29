@@ -1,5 +1,3 @@
-// Arolle, page panier.html. Sorti du HTML pour que la CSP n'autorise que des scripts
-// du site (script-src 'self'), sans exception pour le code inline.
 (function () {
   const A = window.Arolle, P = A.panier;
   const zone = document.getElementById("zone");

@@ -1,12 +1,8 @@
-/* Arolle : page d'accueil (la montée) */
-
-/* ---------- altimètre ---------- */
 .alti{position:fixed;z-index:20;left:var(--gut);top:50%;transform:translateY(-50%);height:min(56vh,460px);width:92px;pointer-events:none;opacity:0;transition:opacity .6s var(--out)}
 .alti.on{opacity:1}
 .alti .scale{position:absolute;left:0;top:0;bottom:0;width:14px;border-left:1px solid var(--line-2)}
 .alti .tick{position:absolute;left:0;height:1px;background:var(--line-2);width:6px}
 .alti .tick.major{width:14px;background:rgba(243,245,246,.55)}
-/* voile local fondu derrière l'échelle, pour la lire sur la brume claire */
 .alti::before{content:"";position:absolute;inset:-48px -90px -48px calc(-1 * var(--gut));background:linear-gradient(90deg,rgba(11,16,21,.6) 0%,rgba(11,16,21,.45) 45%,rgba(11,16,21,0) 100%);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%)}
 .alti .lab{position:absolute;left:20px;font-size:12.5px;font-weight:500;color:var(--ink);transform:translateY(-50%)}
 .alti .needle{position:absolute;left:-4px;top:0;display:flex;align-items:center;gap:8px;transform:translateY(var(--y,0px));will-change:transform}
@@ -19,7 +15,6 @@
   .alti .needle i{display:none}
 }
 
-/* ---------- ouverture ---------- */
 .hero{position:relative;height:100svh;min-height:600px;overflow:hidden}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,16,21,.55) 0%,rgba(11,16,21,0) 28%,rgba(11,16,21,0) 48%,rgba(11,16,21,.78) 100%);pointer-events:none}
 .hero-in{position:absolute;inset:auto 0 0 0;z-index:2;padding:0 var(--gut) var(--s8);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s7);align-items:end}
@@ -45,8 +40,6 @@
   .down{display:none}
 }
 
-/* ---------- étapes de la montée ---------- */
-/* 240vh : l'étape reste seule à l'écran pendant 40vh, puis la suivante monte pendant 100vh */
 .stage{position:relative;height:240vh}
 .stage + .stage{margin-top:-100vh}
 .frame{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--night)}
@@ -56,7 +49,6 @@
 .stage.right .frame::after{background:linear-gradient(270deg,rgba(11,16,21,.84) 0%,rgba(11,16,21,.48) 38%,rgba(11,16,21,0) 62%)}
 .copy{position:absolute;z-index:2;top:50%;left:calc(var(--gut) + 140px);transform:translateY(-50%);width:min(460px,calc(100% - 2 * var(--gut)))}
 .stage.right .copy{left:auto;right:var(--gut)}
-/* l'altitude de l'étape : une ligne de données sous le texte, jamais une étiquette au-dessus du titre */
 .copy > p.where{margin:calc(-1 * var(--s4)) 0 var(--s5);font-size:15px;color:var(--ink-2)}
 .where b{color:var(--gold);font-weight:700}
 .copy h2{font-size:clamp(40px,4.6vw,68px);line-height:.98;margin-bottom:var(--s4)}
@@ -79,7 +71,6 @@
   .prod .more{display:none}
 }
 
-/* ---------- la gamme en lignes ---------- */
 .range{position:relative;z-index:2;background:var(--night)}
 .list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .row{position:relative;display:grid;grid-template-columns:120px minmax(0,1.3fr) minmax(0,2fr) 110px 90px auto;gap:var(--s5);align-items:center;padding:var(--s5) 0;border-bottom:1px solid var(--line);transition:background-color .3s}
@@ -97,7 +88,6 @@
 .row .add{position:relative;z-index:1}
 .range-end{margin-top:var(--s7);display:flex;justify-content:flex-end}
 @media (max-width:900px){
-  /* téléphone : le nom prend toute la largeur, prix et bouton sur la dernière ligne */
   .row{grid-template-columns:88px minmax(0,1fr) auto;grid-template-areas:"im nm nm" "im d d" "im w w" "im p b";gap:var(--s1) var(--s4)}
   .row .thumb{grid-area:im;width:88px;height:96px;align-self:start}
   .row > div:nth-child(2){grid-area:nm}
@@ -108,7 +98,6 @@
   .range-end{justify-content:flex-start}
 }
 
-/* ---------- fin ---------- */
 .close{position:relative;z-index:2;height:88vh;min-height:520px;overflow:hidden;display:flex;align-items:flex-end}
 .close::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,16,21,.88) 0%,rgba(11,16,21,.2) 60%,rgba(11,16,21,.35) 100%)}
 .close .ph img{transform:scale(var(--sc,1.1))}
