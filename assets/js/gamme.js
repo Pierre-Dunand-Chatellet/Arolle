@@ -1,8 +1,5 @@
-// Arolle, page gamme.html. Sorti du HTML pour que la CSP n'autorise que des scripts
-// du site (script-src 'self'), sans exception pour le code inline.
 (function () {
   const A = window.Arolle;
-  // altitude de chaque pièce, lue dans son étape (« La brume, 1 750 m »)
   const altDe = p => +(p.etape.split(", ")[1] || "0").replace(/\D/g, "");
   const nomDe = p => p.etape.split(", ")[0];
   const params = new URLSearchParams(location.search);
@@ -53,7 +50,6 @@
     rail();
   }
 
-  // le rail se remplit d'or à mesure qu'on descend dans la liste
   function rail() {
     const c = document.getElementById("climb");
     const r = c.getBoundingClientRect();

@@ -1,5 +1,3 @@
-// Arolle, page produit.html. Sorti du HTML pour que la CSP n'autorise que des scripts
-// du site (script-src 'self'), sans exception pour le code inline.
 (function () {
   const A = window.Arolle;
   const main = document.getElementById("contenu");
@@ -21,7 +19,6 @@
   document.querySelector('meta[property="og:title"]').content = document.title;
   document.querySelector('meta[name="description"]').content = `${p.nom}, ${p.poids}, ${p.prix} € : ${p.accroche} Arolle est une marque fictive.`;
 
-  // domaine d'usage : températures de −25 à +35 °C, altitude de 0 à 4 000 m
   const T0 = -25, T1 = 35;
   const tA = Math.max(p.tmin, T0), tB = Math.min(p.tmax, T1);
   const pct = (v, a, b) => ((v - a) / (b - a) * 100).toFixed(1) + "%";
@@ -88,7 +85,6 @@
     </section>
   </div>`;
 
-  // quantité
   let q = 1;
   const out = document.getElementById("q"), buy = document.getElementById("buy");
   const moins = document.getElementById("moins"), plus = document.getElementById("plus");
@@ -97,5 +93,4 @@
   plus.addEventListener("click", () => setQ(q + 1));
   setQ(1);
 
-  // la galerie se recadre doucement à l'arrivée (classe .in posée par les apparitions)
 })();
